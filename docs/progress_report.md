@@ -1,12 +1,11 @@
 # Progress Report
-
-- Write a short description of the status of your project.
-  Any roadblocks or concerns? Any changes in scope?
+So far, I've reformatted the CSV to seperate the timestamp into date, day of the week, and hour. I also changed the datatype of the ridership column  I've also gotten myself familiar with the data set.
   
 ## Tasks
-[Provide either a checklist or a table showing the status of each task.]
-- [x] Create overall plan. Due Nov. 17.
-- [ ] Download and inspect data. Due Nov. 18.
+- [x] Create overall plan. Due Nov. 18
+- [x] Download and inspect data. Due Nov. 20
+- [x] Edit data CSV based on needs. Due Nov. 21
+- [] Create first chart Due Nov. 26
 
 ## Red Flags
 [Give me a list of all items that are at risk.]

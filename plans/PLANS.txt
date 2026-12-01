@@ -1,0 +1,6 @@
+1. Get familiar with the dataset:
+    Questions to consider:
+    What types of data are stored in each column
+    Anything that needs to be edited
+2. Create first chart
+    Decide what type of data to use and what type of chart to use
