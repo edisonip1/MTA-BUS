@@ -7,6 +7,7 @@ So far, I've reformatted the CSV to seperate the timestamp into date, day of the
 - [x] Edit data CSV based on needs. Due Nov. 21
 - [x] Complete first descriptive analysis Due Nov. 26
 - [] Complete first prescriptive analysis Due Dec. 1
+
 ## Red Flags
 None (yet)
 
@@ -14,6 +15,4 @@ None (yet)
 I plan to use my breaks from studying to work on the project. Once I complete the descriptive and prescriptive analyses, I plan to use Codex to help turn my code into an interactive website, as I do not have much experience with HTML or anything related to website building, especially on this scale.
 
 ## How I used AI tools
-[What tools?]
-[How used?]
-[What do you wish the tools would do for you?/Shortcomings or challenges]
+Chatgpt Web only so far. I used it mostly for debugging and syntax look-up. I tried to avoid having the AI write too much code for me though when I got stuck, I did have the AI write some starting code to lead me in the write direction. 
