@@ -8,8 +8,7 @@ So far, I've reformatted the CSV to seperate the timestamp into date, day of the
 - [x] Complete first descriptive analysis Due Nov. 26
 - [] Complete first prescriptive analysis Due Dec. 1
 ## Red Flags
-[Give me a list of all items that are at risk.]
-[For each item, provide a suggested resolution/fix.]
+None (yet)
 
 ## Next Steps
 I plan to use my breaks from studying to work on the project. Once I complete the descriptive and prescriptive analyses, I plan to use Codex to help turn my code into an interactive website, as I do not have much experience with HTML or anything related to website building, especially on this scale.
