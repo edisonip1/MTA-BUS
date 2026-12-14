@@ -1,1 +1,6 @@
 data/
+
+# The browser consumes this compact, generated deployment artifact.
+!public/
+!public/data/
+!public/data/ridership.json

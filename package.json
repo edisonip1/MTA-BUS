@@ -1,0 +1,12 @@
+{
+  "name": "mta-bus-ridership-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/check-site.mjs",
+    "preview": "node scripts/dev-server.mjs --port 4173"
+  }
+}
