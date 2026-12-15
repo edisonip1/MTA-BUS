@@ -37,6 +37,23 @@ app.innerHTML = `
       <p class="date-context" id="date-context"></p>
     </section>
 
+    <section class="live-card" aria-labelledby="live-title">
+      <div class="section-heading live-heading">
+        <div><span class="kicker">Live / Right now</span><h2 id="live-title">See buses in motion</h2><p class="live-intro">Use the selected route and enter an MTA stop ID to see current vehicles and upcoming arrivals.</p></div>
+        <span class="live-badge"><span class="live-dot"></span> MTA LIVE</span>
+      </div>
+      <form id="live-form" class="live-controls">
+        <label class="field"><span>Stop ID</span><input id="stop-input" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 308214" required /></label>
+        <button class="secondary-button" type="submit">Refresh live data <span aria-hidden="true">↻</span></button>
+      </form>
+      <p class="live-help">The stop ID is the numeric GTFS stop identifier. You can find it in MTA Bus Time or a stop directory.</p>
+      <div id="live-status" class="live-status" role="status" aria-live="polite">Live data has not been requested yet.</div>
+      <div id="live-results" class="live-results" hidden>
+        <article><div class="live-result-heading"><h3>Vehicles on route</h3><span id="vehicle-count"></span></div><div id="vehicle-list" class="live-list"></div></article>
+        <article><div class="live-result-heading"><h3>Arrivals at stop</h3><span id="arrival-count"></span></div><div id="arrival-list" class="live-list"></div></article>
+      </div>
+    </section>
+
     <section id="status-region" class="status" role="status" aria-live="polite"><span class="loader"></span> Loading ridership data…</section>
 
     <section id="results" class="results" hidden>
@@ -57,6 +74,14 @@ const elements = {
   form: document.querySelector('#controls-form'), route: document.querySelector('#route-input'), options: document.querySelector('#route-options'), date: document.querySelector('#date-input'),
   start: document.querySelector('#start-range'), end: document.querySelector('#end-range'), startOutput: document.querySelector('#start-output'), endOutput: document.querySelector('#end-output'), fill: document.querySelector('#range-fill'), context: document.querySelector('#date-context'), status: document.querySelector('#status-region'), results: document.querySelector('#results'), chartTitle: document.querySelector('#chart-title'), chart: document.querySelector('#chart'), recommendation: document.querySelector('#recommendation'), recordCount: document.querySelector('#record-count')
 };
+elements.liveForm = document.querySelector('#live-form');
+elements.stop = document.querySelector('#stop-input');
+elements.liveStatus = document.querySelector('#live-status');
+elements.liveResults = document.querySelector('#live-results');
+elements.vehicleList = document.querySelector('#vehicle-list');
+elements.arrivalList = document.querySelector('#arrival-list');
+elements.vehicleCount = document.querySelector('#vehicle-count');
+elements.arrivalCount = document.querySelector('#arrival-count');
 
 function setStatus(message, type = 'info') {
   elements.status.className = `status ${type}`;
@@ -132,6 +157,47 @@ function analyze(event) {
   else { elements.status.hidden = true; }
 }
 
+function timeSince(value) {
+  if (!value) return 'time unavailable';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'time unavailable' : `${Math.max(0, Math.round((Date.now() - date.getTime()) / 60000))} min ago`;
+}
+
+function arrivalTime(value) {
+  if (!value) return 'scheduled time unavailable';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+function renderLiveList(container, items, emptyMessage, renderItem) {
+  container.innerHTML = items.length ? items.map(renderItem).join('') : `<p class="live-empty">${emptyMessage}</p>`;
+}
+
+async function loadLive(event) {
+  event?.preventDefault();
+  const route = elements.route.value.trim().toUpperCase();
+  const stop = elements.stop.value.trim();
+  if (!state.routes.includes(route)) { elements.liveStatus.textContent = 'Choose a valid route first.'; return; }
+  if (!/^\d+$/.test(stop)) { elements.liveStatus.textContent = 'Enter a numeric MTA stop ID.'; return; }
+  elements.liveStatus.className = 'live-status';
+  elements.liveStatus.textContent = `Requesting live ${route} data…`;
+  try {
+    const response = await fetch(`/api/live?route=${encodeURIComponent(route)}&stop=${encodeURIComponent(stop)}`);
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'The MTA live feed could not be reached.');
+    elements.liveResults.hidden = false;
+    elements.vehicleCount.textContent = `${payload.vehicles.length} found`;
+    elements.arrivalCount.textContent = `${payload.arrivals.length} upcoming`;
+    renderLiveList(elements.vehicleList, payload.vehicles, 'No live vehicle positions were returned for this route.', (vehicle) => `<div class="live-row"><div><strong>Bus ${vehicle.vehicleId || 'unknown'}</strong><span>${vehicle.destination || 'Destination unavailable'}</span></div><div class="live-meta"><b>${vehicle.progress || 'active'}</b><span>${timeSince(vehicle.recordedAt)}</span></div></div>`);
+    renderLiveList(elements.arrivalList, payload.arrivals, `No upcoming arrivals were returned for stop ${stop}.`, (arrival) => `<div class="live-row"><div><strong>${arrivalTime(arrival.expectedArrival)}</strong><span>${arrival.destination || 'Destination unavailable'}</span></div><div class="live-meta"><b>${arrival.presentableDistance || (arrival.stopsAway ? `${arrival.stopsAway} stops` : 'approaching')}</b><span>Bus ${arrival.vehicleId || 'unknown'}</span></div></div>`);
+    elements.liveStatus.textContent = `Updated ${new Date(payload.fetchedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}. Live data is a snapshot; refresh to update it.`;
+  } catch (error) {
+    elements.liveResults.hidden = true;
+    elements.liveStatus.className = 'live-status error';
+    elements.liveStatus.textContent = error.message;
+  }
+}
+
 async function loadData() {
   try {
     const response = await fetch('/data/ridership.json');
@@ -157,5 +223,6 @@ elements.start.addEventListener('input', updateRange);
 elements.end.addEventListener('input', updateRange);
 elements.date.addEventListener('change', updateDateContext);
 elements.form.addEventListener('submit', analyze);
+elements.liveForm.addEventListener('submit', loadLive);
 updateRange();
 loadData();

@@ -4,3 +4,6 @@ data/
 !public/
 !public/data/
 !public/data/ridership.json
+
+# Local-only credentials for the MTA live-data proxy.
+.env.local
