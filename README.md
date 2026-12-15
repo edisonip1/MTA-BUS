@@ -1,5 +1,5 @@
 # MTA-BUS
-### Project Question: How can historical MTA Bus ridership data be used to recommend optimal travel times for passengers within a user defined time period.
+***Project Question: How can historical MTA Bus ridership data be used to recommend optimal travel times for passengers within a user defined time period.***
 
 ## What is this project?
 This is a project I built to analyze MTA bus ridership and use the analysis to recommend optimal travel times for passengers within a user defined period. It is currently a prototype and uses historical data from Early October to Early-Mid November 2026 as well as live MTA data, though it does not use the live data for the analysis. It also only has data available for buses that run in Queens, New York (buses that start with Q). It is not meant to replace any existing applications or programs that achieve something similar. It is merely an exploration project meant for learning purposes and personal enjoyment.
@@ -43,3 +43,12 @@ The live-data panel requests current vehicle positions and stop arrivals through
 ### Deployed website
 
 **[Open the Bus Flow Ridership Explorer](https://website-prototype-jade.vercel.app)**
+
+Demo Instructions (To test the website yourself).
+**1. Open the Bus Flow Ridership Explorer.
+2. Enter route Q06.
+3. Choose Friday, such as 12/18/2026.
+4. Set the time window from 6:00 AM to 10:00 AM.
+5. Click Analyze route.
+6. Try stop ID 308214 and click refresh live data.**
+
